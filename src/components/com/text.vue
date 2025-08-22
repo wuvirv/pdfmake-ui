@@ -18,6 +18,7 @@ const config = [
 	{ el:'input', label:'文本内容', name:'text', props:{ type:'textarea', rows:1, } },
 	{ el:'input', label:'文本大小', name:'fontSize', props:{ type:'number'}, suffix:h('span', '数值') },
 	{ el:'input', label:'文本宽度', name:'width', suffix:h('span', '*, auto, 数值, 百分比') },
+	{ el:'input', label:'文本边距', name:'margin' },
 	{ el:'radio', label:'是否粗体', name:'bold', options:ok },
 	{ el:'radio', label:'对齐方式', name:'alignment', options:alignment },
 	{ el:'radio', label:'文本装饰', name:'decoration', options:decoration },

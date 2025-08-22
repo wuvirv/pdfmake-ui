@@ -9,6 +9,10 @@
                 <div class="absolute group-hover:block hidden -top-5 left-0 p-1 bg-sky-300 text-white">{{ element.label }}</div>
                 {{ element.text }}
             </div>
+            <div v-else-if="element.el === 'image'" :class="['hover:border-sky-300 border relative group', el.id === element.id ? 'border-sky-300' : 'border-transparent']" @click="handleClick($event, element)">
+                <div class="absolute group-hover:block hidden -top-5 left-0 p-1 bg-sky-300 text-white">{{ element.label }}</div>
+                <img :src="element.image" alt="image">
+            </div>
             <div v-else-if="['columns', 'ul', 'ol', 'header', 'footer'].includes(element.el)" :class="['hover:border-sky-300 border border-dashed border-gray-300 relative group', el.id === element.id ? 'border-sky-300' : '']" @click="handleClick($event, element)">
                 <NestedDraggable
                     :class="['min-h-3 flex', ['ul', 'ol'].includes(element.el) ? 'flex-col' : '']"
@@ -42,12 +46,16 @@ const getStyle = (element: Record<string, any>) => {
     let style: Record<string, any> = {}
     switch (element.el) {
         case "text":
-            const { fontSize, width } = element;
+            const { fontSize, width, margin } = element;
             fontSize && (style.fontSize = `${fontSize}px`);
             if (/^(\*|\d+|auto|\d+%)$/.test(width)) {
                 /\d+/.test(width) && (style.width = `${width}px`)
                 width === "*" ? (style.flex = 1) : (style.width = width);
             }
+            if (margin) {
+                margin.includes(',') ? (style.margin = margin.split(',').map((v: string) => `${v.trim()}px`)) : (style.margin = `${margin}px`)
+            }
+            break
     }
 
     return style

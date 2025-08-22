@@ -4,6 +4,7 @@
         <Canvas v-if="!el.el" />
         <Text v-else-if="el.el === 'text'" />
         <Columns v-else-if="el.el === 'columns'" />
+        <Image v-else-if="el.el === 'image'" />
     </div>
 </template>
 
@@ -13,6 +14,7 @@ import { useCanvasStore } from "@/store/useCanvasStore";
 import Canvas from "@/components/com/canvas.vue";
 import Text from "@/components/com/text.vue";
 import Columns from "@/components/com/columns.vue";
+import Image from "@/components/com/image.vue";
 
 const canvasStore = useCanvasStore();
 const { el } = storeToRefs(canvasStore);

@@ -17,7 +17,8 @@ const { page } = storeToRefs(canvasStore);
 const config = [
 	{ el:'select', label:'画布大小', name:'pageSize', options:pageSizeOptions },
 	{ el:'select', label:'画布方向', name:'pageOrientation', options:pageOrientationOptions },
-	{ el:'input', label:'页面边距', name:'pageMargins', suffix:h('span', '左, 上, 右, 下') }
+	{ el:'input', label:'页面边距', name:'pageMargins', suffix:h('span', '左, 上, 右, 下') },
+	{ el:'input', label:'背景图层', name:'background', props:{ type:'textarea' } }
 ]
 
 </script>

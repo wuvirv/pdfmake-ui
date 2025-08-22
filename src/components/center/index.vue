@@ -59,13 +59,17 @@ const formatProps = (val: Record<string, any>) => {
     switch (val.el) {
         case "text":
             props = { ...props, ...val }
-            const { fontSize, width } = val
+            const { fontSize, width, margin } = val
             fontSize && (props.fontSize = fontSize)
             if (/^(\*|\d+|auto|\d+%)$/.test(width)) {
                 /\d+/.test(width) ? (props.width = +width) : (props.width = width)
             } else {
                 props.width = "*"
             }
+            if (margin) {
+                margin.includes(',') ? (props.margin = margin.split(',').map((v: string) => +v)) : (props.margin = +margin)
+            }
+            break
     }
     return props
 }
@@ -89,8 +93,6 @@ const formatContent = (val: Record<string, any>[]) => {
         }
     }
 
-    console.log(999, JSON.parse(JSON.stringify(content)))
-
     return content
 }
 
@@ -107,22 +109,20 @@ const style = computed(() => {
 })
 
 watch(list.value, (val: Record<string, any>[]) => {
-    const cloneVal = JSON.parse(JSON.stringify(val))
+    const cloneVal = JSON.parse(JSON.stringify(val));
+    const clonePage = JSON.parse(JSON.stringify(canvasStore.page));
     const config = {
-        ...canvasStore.page,
+        ...clonePage,
         pageMargins: formatPadding(),
         defaultStyle: { font: "SourceHanSans" },
     }
     const header = cloneVal.find((v: Record<string, any>) => v.el === 'header');
     const footer = cloneVal.find((v: Record<string, any>) => v.el === 'footer');
-    if (header) {
-        header.el = 'columns'
-
-        console.log(header, 999)
-        config.header = { columns: formatContent(header.tasks) }
-    }
-    config.content = formatContent(cloneVal)
-
+    header && (config.header = { columns: formatContent(header.tasks) });
+    footer && (config.footer = { columns: formatContent(footer.tasks) });
+    config.content = formatContent(cloneVal);
+    clonePage.background && (config.background = clonePage.background.includes('function') ? new Function(`return ${clonePage.background}`)() : clonePage.background);
+    
     console.log(888, config)
 
     nextTick(() => {

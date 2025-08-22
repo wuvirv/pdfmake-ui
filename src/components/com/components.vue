@@ -14,6 +14,9 @@
             <el-radio v-for="o in item.options" :value="o.value" :key="o.value">{{ o.label }}</el-radio>
         </el-radio-group>
         <el-color-picker v-else-if="item.el === 'color'" v-model="form[item.name]" />
+        <el-upload v-else-if="item.el === 'upload'">
+
+        </el-upload>
         <!-- <component v-else-if="item.slot" :is="item.slot" /> -->
     </div>
 </template>
